@@ -12,7 +12,7 @@ export const createBookSchema = z.object({
     .min(0, { message: 'Rating must be at least 0' })
     .max(10, { message: 'Rating cannot exceed 10' })
     .optional(),
-  genres: z.array(z.string().default([])),
+  genres: z.array(z.string()).default([]),
 });
 
 export const updateBookSchema = createBookSchema.partial();

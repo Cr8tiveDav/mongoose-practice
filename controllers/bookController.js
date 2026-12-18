@@ -13,7 +13,6 @@ export const createBook = async (req, res) => {
     const book = new Book({ title, author, pages, genres, rating });
     await book.save();
     const { _id, __v, ...bookResponse } = book.toObject();
-    console.log(bookWithoutID);
 
     res
       .status(201)
